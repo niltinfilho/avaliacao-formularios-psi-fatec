@@ -3,17 +3,12 @@ const campos = document.querySelectorAll(".required");
 const spans = document.querySelectorAll(".span-required");
 const button = document.getElementById("button");
 const emailRegex = /^\w+([-+.']\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
-const dataRegex = /^\d{4}-\d{2}-\d{2}$/;
 const pwRegex = /^(?=.*\d)(?=.*[A-Z])(?=.*[a-z])(?=.*[\W_]).{6,10}$/;
 let nomeValidado = false;
 let telefoneValidado = false;
 let emailValidado = false;
-let dataValidado = false;
-let numeroValidado = false;
 let senhaValidado = false;
 let confSenhaValidado = false;
-
-const conta = [];
 
 function setError(index) {
   campos[index].style.border = "2px solid var(--red)";
@@ -39,17 +34,6 @@ function hidepw(key) {
   } else if (key == "confirmarSenha") {
     document.getElementById("confirmarSenha").type = "password";
   }
-}
-
-function isValidDateReal(dateString) {
-  const [ano, mes, dia] = dateString.split("-").map(Number);
-  const dataAtual = new Date(ano, mes - 1, dia);
-
-  return (
-    dataAtual.getFullYear() === ano &&
-    dataAtual.getMonth() === mes - 1 &&
-    dataAtual.getDate() === dia
-  );
 }
 
 function mascaraDeTelefone(telefone) {
@@ -145,11 +129,11 @@ function atualizarRequisitosSenha() {
     const item = document.getElementById(id);
 
     if (valido) {
-      item.textContent = item.textContent.replace("❌", "✔️");
+      item.textContent = item.textContent.replace("❌", "✅");
       item.classList.add("valido");
       item.classList.remove("invalido");
     } else {
-      item.textContent = item.textContent.replace("✔️", "❌");
+      item.textContent = item.textContent.replace("✅", "❌");
       item.classList.add("invalido");
       item.classList.remove("valido");
     }
@@ -203,7 +187,7 @@ function cadastrar() {
     telefone: telefone,
   };
   setTimeout(() => {
-    alert("conta cadastrada com sucesso!");
+    alert("Conta cadastrada com sucesso!");
   }, 1500);
   document.querySelector(".saida").textContent = JSON.stringify(dados, null, 2);
 }
