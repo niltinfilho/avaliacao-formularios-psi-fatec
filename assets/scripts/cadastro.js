@@ -25,23 +25,21 @@ function removeError(index) {
   spans[index].style.display = "none";
 }
 
-function showpw(key){
-  if (key == 'senha') {
-    document.getElementById("senha").type = "text"
-  } else if (key == 'confirmarSenha') {
-    document.getElementById("confirmarSenha").type = "text"
+function showpw(key) {
+  if (key == "senha") {
+    document.getElementById("senha").type = "text";
+  } else if (key == "confirmarSenha") {
+    document.getElementById("confirmarSenha").type = "text";
   }
 }
 
-function hidepw(key){
-  if (key == 'senha') {
-    document.getElementById("senha").type = "password"
-  } else if (key == 'confirmarSenha') {
-    document.getElementById("confirmarSenha").type = "password"
+function hidepw(key) {
+  if (key == "senha") {
+    document.getElementById("senha").type = "password";
+  } else if (key == "confirmarSenha") {
+    document.getElementById("confirmarSenha").type = "password";
   }
 }
-
-
 
 function isValidDateReal(dateString) {
   const [ano, mes, dia] = dateString.split("-").map(Number);
@@ -140,7 +138,7 @@ function atualizarRequisitosSenha() {
     "req-upper": /[A-Z]/.test(senha),
     "req-lower": /[a-z]/.test(senha),
     "req-number": /\d/.test(senha),
-    "req-special": /[\W_]/.test(senha)
+    "req-special": /[\W_]/.test(senha),
   };
 
   Object.entries(requisitos).forEach(([id, valido]) => {
@@ -158,14 +156,13 @@ function atualizarRequisitosSenha() {
   });
 }
 
-function senhaValidate(){
-
+function senhaValidate() {
   atualizarRequisitosSenha();
 
   const index = 3;
   const valor = campos[index].value;
-  
-  if (valor.length > 0 && (!pwRegex.test(valor)) && !issame()) {
+
+  if (valor.length > 0 && !pwRegex.test(valor) && !issame()) {
     setError(index);
     validaTodosCampos("senhaInvalida");
     return false;
@@ -176,13 +173,13 @@ function senhaValidate(){
   }
 }
 
-function issame(){
+function issame() {
   const index = 3;
   const confirm = 4;
   const valor = campos[index].value;
   const valor2 = campos[confirm].value;
 
-  if(valor == valor2){
+  if (valor == valor2) {
     removeError(confirm);
     validaTodosCampos("confSenhaValida");
     return true;
@@ -193,47 +190,22 @@ function issame(){
   }
 }
 
-function sendWhatsapp() {
+function cadastrar() {
   const name = document.getElementById("name").value;
   const telefone = document.getElementById("telefone").value;
   const email = document.getElementById("email").value;
   const senha = document.getElementById("senha").value;
-  const phoneNumber = "+5517991248918";
 
   const dados = {
-    "name" : name,
-    "senha" : "[protegido]",
-    "email" : email,
-    "telefone" : telefone
-  }
+    name: name,
+    senha: "[protegido]",
+    email: email,
+    telefone: telefone,
+  };
   setTimeout(() => {
-    alert('conta cadastrada com sucesso!')
+    alert("conta cadastrada com sucesso!");
   }, 1500);
-  document.querySelector('.saida').textContent = JSON.stringify(dados, null, 2);
-
-  const url =
-    "https://api.whatsapp.com/send?phone=" +
-    phoneNumber +
-    "&text=" +
-    "*Dados para Reserva* " +
-    "%0A" +
-    "%0A" +
-    "*Nome:* " +
-    name +
-    "%0A" +
-    "*Telefone:* " +
-    telefone +
-    "%0A" +
-    "*Email:* " +
-    email +
-    "%0A" +
-    "*Data:* " +
-    data +
-    "%0A" +
-    "*Número de pessoas:* " +
-    numero +
-    "%0A";
-  window.open(url, "_blank");
+  document.querySelector(".saida").textContent = JSON.stringify(dados, null, 2);
 }
 
 function validaTodosCampos(campo) {
@@ -246,10 +218,10 @@ function validaTodosCampos(campo) {
   if (campo == "emailValido") {
     emailValidado = true;
   }
-  if (campo == "senhaValida"){
+  if (campo == "senhaValida") {
     senhaValidado = true;
   }
-  if (campo == "confSenhaValida"){
+  if (campo == "confSenhaValida") {
     confSenhaValidado = true;
   }
   if (campo == "nomeInvalido") {
@@ -261,10 +233,10 @@ function validaTodosCampos(campo) {
   if (campo == "emailInvalido") {
     emailValidado = false;
   }
-  if (campo == "senhaInvalida"){
+  if (campo == "senhaInvalida") {
     senhaValidado = false;
   }
-  if (campo == "confSenhaInvalida"){
+  if (campo == "confSenhaInvalida") {
     confSenhaValidado = false;
   }
   if (

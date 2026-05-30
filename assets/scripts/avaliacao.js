@@ -1,4 +1,3 @@
-// 1.3 Gabarito oficial conforme especificação
 const gabarito = [
   { id: 1, correta: "b" },
   { id: 2, correta: "c" },
@@ -107,6 +106,5 @@ document.getElementById("btn-form").addEventListener("click", function (event) {
   );
 
   divResultado.style.display = "block";
-
   divResultado.scrollIntoView({ behavior: "smooth" });
 });
